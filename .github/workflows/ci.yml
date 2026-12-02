@@ -36,3 +36,31 @@ jobs:
         run: .venv/bin/csvmend readme --check
       - name: Demo runs
         run: .venv/bin/csvmend demo
+      - name: Build the package
+        run: uv build
+
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Required files exist
+        run: |
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md .env.example .gitignore; do
+            if [ ! -f "$f" ]; then echo "Missing: $f"; missing=1; fi
+          done
+          exit $missing
+      - name: No .env file committed
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "These env files are committed:"; echo "$bad"; exit 1; fi
+          echo "No env files committed."
+      - name: Secret scan (gitleaks, full history)
+        env:
+          GITLEAKS_VERSION: 8.21.2
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks git . --redact --no-banner --exit-code 1
