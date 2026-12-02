@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from .executor import load, read_log, replay, run
 from .messes import MESSES, write_dataset
 from .plan import validate_plan
-from .planners import LLMPlanner, build_prompt, rule_plan
+from .planners import PROVIDERS, LLMPlanner, build_prompt, rule_plan
 from .profiler import profile, sample_rows
 from .tables import SCHEMAS
 from .verifier import summary, verify
@@ -23,7 +24,13 @@ def _schema(arg: str) -> dict:
 
 
 def _llm(spec: str, record: bool) -> LLMPlanner:
+    if ":" not in spec:
+        raise ValueError("--llm needs provider:model, for example groq:llama-3.3-70b-versatile")
     provider, model = spec.split(":", 1)
+    if provider not in PROVIDERS:
+        raise ValueError(f"unknown provider {provider!r}, use one of {sorted(PROVIDERS)}")
+    if record and not os.environ.get(PROVIDERS[provider][1]):
+        raise ValueError(f"--record needs {PROVIDERS[provider][1]} in the environment")
     return LLMPlanner(provider, model, ROOT / "fixtures" / "llm", "record" if record else "replay")
 
 
