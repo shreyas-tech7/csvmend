@@ -6,7 +6,7 @@ csvmend cleans messy CSV files. A planner writes a short plan in a JSON language
 
 ## Status
 
-v0.1.0-rc1 on branch `claude/project-thread-32rdr4`. Rule baseline measured on 40 development and 24 held out datasets, plus a second held out run. The LLM planner and its fixture replay are built and tested. The record run is blocked because the build machine cannot reach any provider.
+v0.1.0-rc1, merged to `main`. Maintain: finished portfolio piece, CI green. Rule baseline measured on the development and held out sets, plus a second held out run. The LLM planner and its fixture replay are built and tested. The record run is still blocked because the build machine cannot reach any provider.
 
 ## Stack
 
@@ -46,3 +46,7 @@ superpowers TDD, systematic debugging and verification. Ponytail rules by hand (
 ## Do not read
 
 `.venv/`, `.cache/`, `results/*.json` in full (large, read with jq), `docs/build/BUILD_PROMPT.md` unless you need the brief.
+
+## Next work
+
+Record LLM plans when a free key exists, then run `csvmend readme`. RUNBOOK.md covers operations. SCOPE.md covers what the LLM planner may do.

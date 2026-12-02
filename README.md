@@ -120,6 +120,28 @@ csvmend readme                 # rewrites the README tables from the results fil
 
 To clean your own file, write a schema JSON like `data/orders.schema.json` and pass its path to `--schema`. Read `plan.json` before you run it. Open `docs/index.html` in a browser for the before and after view.
 
+### Environment variables
+
+Names only. Copy `.env.example` to `.env`. Tests, the benchmark and the rule baseline need none of them.
+
+- `GROQ_API_KEY`: record mode with `--llm groq:<model> --record`.
+- `OPENROUTER_API_KEY`: record mode with `--llm openrouter:<model> --record`.
+
+`--record` stops before any call if the key is not set.
+
+### Deploy
+
+There is nothing to deploy. csvmend is a command line tool. GitHub Actions runs CI on every push and pull request. The Benchmark workflow runs only by hand. See [RUNBOOK.md](RUNBOOK.md) and [SCOPE.md](SCOPE.md).
+
+### Folder map
+
+- `src/csvmend/`: the package. `cli.py` is the entry point.
+- `tests/`: the offline test suite.
+- `results/`: benchmark output behind the tables above.
+- `docs/`: the generated page, the demo and build notes.
+- `scripts/`: link check and social preview.
+- `evals/cases.jsonl`: expected behaviour cases for the planner and the plan checker.
+
 ## Limits
 
 - All data is synthetic, and the rule baseline was written by the same person who wrote the generator. Its high scores show that the rules cover these messes, not that they cover yours. The held out sets use new seeds and new mixes, but the same kinds of mess.

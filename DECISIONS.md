@@ -2,6 +2,20 @@
 
 One line per choice: what I picked, what else I weighed, and why.
 
+Newest numbered entry on top, right after the --- line. Older one-line notes follow the entries.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR.
+- Why: Every project gets the same agent rules, runbook, scope, env names and safety checks, so any agent can pick it up.
+- Options we skipped: Catching every exception in the benchmark, because it would hide real bugs. The plan checker now rejects the bad input instead.
+- Undo cost: low. Revert the merge commit.
+
+## Older one-line notes
+
 - 2026-11-21 Name: `csvmend`. PyPI and npm both answered 404 and a web search showed no well known GitHub project with that name. The backup `tidyplan` was not needed. Repo name matches.
 - 2026-11-21 Branch: `claude/project-thread-32rdr4`, not `claude/build-csvmend`. The session's git rules allow only that branch, and the brief's rule 11 says to use the allowed branch.
 - 2026-11-21 Clone location: the clone the build session already had, not a fresh one. Same origin, so nothing changes for the coordinator.
