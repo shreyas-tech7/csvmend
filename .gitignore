@@ -12,3 +12,9 @@ graphify-out/
 .cache/
 *.sqlite
 audit*.jsonl
+.env.*
+!.env.example
+node_modules/
+settings.local.json
+*.pem
+*.key

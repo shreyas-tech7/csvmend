@@ -156,3 +156,11 @@ def test_split_into_its_own_name_fails():
         {"op": "split_column", "column": "full", "sep": " ", "into": ["full", "last"]}
     )
     assert errors
+
+
+@pytest.mark.parametrize("bad", [[], {}, ["kg"], {"kg": 1}])
+@pytest.mark.parametrize("arg", ["to", "assume"])
+def test_unhashable_unit_is_a_plan_error(arg, bad):
+    step = {"op": "convert_units", "column": "a", "to": "kg", arg: bad}
+    _, errors = validate_plan({"version": 1, "steps": [step]}, ["a", "b"])
+    assert errors and f"convert_units: {arg} must be one of" in errors[0]

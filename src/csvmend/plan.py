@@ -83,7 +83,7 @@ def _rename_map(v):
 
 
 def _unit(v):
-    return None if v in UNITS else f"must be one of {sorted(UNITS)}"
+    return None if isinstance(v, str) and v in UNITS else f"must be one of {sorted(UNITS)}"
 
 
 def _type(v):

@@ -182,3 +182,14 @@ def test_cli_reports_a_bad_plan_without_a_traceback(tmp_path, capsys):
     plan.write_text("{not json")
     assert main(["run", str(src), "--plan", str(plan), "--out", str(tmp_path / "o")]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_cli_record_without_key_stops_before_any_call(tmp_path, capsys, monkeypatch):
+    from csvmend.cli import main
+
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    src = tmp_path / "in.csv"
+    src.write_text("a\n1\n")
+    args = ["plan", str(src), "--schema", "customers", "--llm", "groq:some-model", "--record"]
+    assert main(args) == 2
+    assert "GROQ_API_KEY" in capsys.readouterr().err
